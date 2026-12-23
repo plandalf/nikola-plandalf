@@ -162,10 +162,8 @@ class Plandalf(ShortcodePlugin):
         def expand(match):
             nonlocal needed
             dest, tag = json.loads(bytes.fromhex(match[1]))
-            if (
-                Path(self.site.config["OUTPUT_FOLDER"], dest).resolve()
-                != path.resolve()
-            ):
+            source = Path(self.site.config["OUTPUT_FOLDER"], dest)
+            if source.resolve() != path.resolve():
                 return ""
             needed = True
             return render(tag, self.mode)
